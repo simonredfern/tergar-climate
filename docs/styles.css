@@ -1,0 +1,83 @@
+/* Colours and fonts: change these to restyle the whole site. The yellow and green come from the painting on the home page. */
+:root {
+  --bg: #fbf8f0;
+  --ink: #1d2420;
+  --muted: #5b625d;
+  --green: #1f6b52;
+  --yellow: #d9a514;
+  --line: #e6e0cf;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141815;
+    --ink: #ece9e0;
+    --muted: #a5aba6;
+    --green: #6cc5a2;
+    --yellow: #e8b832;
+    --line: #2a302c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+/* Site header and navigation, the same on every page */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 14px; }
+.site-name { font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+.site-name::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); margin-right: 9px; position: relative; top: -1px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+
+/* Page content */
+main.wrap { padding-top: 40px; padding-bottom: 56px; }
+
+h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 20px; }
+h2 { font-size: 24px; line-height: 1.25; margin: 40px 0 12px; color: var(--green); }
+h3 { font-size: 20px; line-height: 1.3; margin: 36px 0 10px; color: var(--green); }
+
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+
+.intro { font-size: 15px; color: var(--muted); }
+
+.meeting { border-left: 4px solid var(--yellow); padding: 4px 0 4px 18px; margin: 22px 0; }
+
+figure { margin: 28px 0; }
+figure img, .cover img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+.cover { margin: 0 0 28px; }
+
+.video { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; margin: 28px 0; background: #000; }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 24px 0; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+.quote { margin: 18px 0; padding-left: 18px; border-left: 3px solid var(--line); color: var(--muted); font-style: italic; }
+
+.books li { margin-bottom: 10px; }
+
+.subtle { color: var(--muted); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding-top: 22px; padding-bottom: 44px; font-size: 15px; color: var(--muted); }
+.site-footer a { color: var(--muted); }
